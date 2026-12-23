@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd6e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient baby-pink floating background layer -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div id="floatingLayer"></div>
+  </div>
+
+  <!-- Fullscreen confetti & sparkle canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Corner party popper SVG cannons -->
+  <div class="popper popper-left" id="popperLeft" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="coneGradL" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff4d7d" />
+          <stop offset="55%" stop-color="#ff85a2" />
+          <stop offset="100%" stop-color="#ffd166" />
+        </linearGradient>
+      </defs>
+      <path d="M18 102 L48 34 L86 72 Z" fill="url(#coneGradL)" stroke="#b5173e" stroke-width="3" stroke-linejoin="round" />
+      <path d="M31 74 L67 52" stroke="#fff4f7" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+      <path d="M40 53 L58 43" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+      <ellipse cx="67" cy="53" rx="26" ry="10" transform="rotate(45 67 53)" fill="#fff0f5" stroke="#b5173e" stroke-width="3" />
+      <path d="M78 28 Q88 18 98 24" stroke="#ff2a5f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M88 46 Q102 42 108 52" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="96" cy="34" r="3.5" fill="#c77dff" />
+    </svg>
+  </div>
+  <div class="popper popper-right" id="popperRight" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="coneGradR" x1="100%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#ff4d7d" />
+          <stop offset="55%" stop-color="#ff85a2" />
+          <stop offset="100%" stop-color="#ffd166" />
+        </linearGradient>
+      </defs>
+      <path d="M102 102 L72 34 L34 72 Z" fill="url(#coneGradR)" stroke="#b5173e" stroke-width="3" stroke-linejoin="round" />
+      <path d="M89 74 L53 52" stroke="#fff4f7" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+      <path d="M80 53 L62 43" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+      <ellipse cx="53" cy="53" rx="26" ry="10" transform="rotate(-45 53 53)" fill="#fff0f5" stroke="#b5173e" stroke-width="3" />
+      <path d="M42 28 Q32 18 22 24" stroke="#ff2a5f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M32 46 Q18 42 12 52" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="24" cy="34" r="3.5" fill="#c77dff" />
+    </svg>
+  </div>
+
+  <!-- Top utility controls -->
+  <div class="top-controls">
+    <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound effects" title="Toggle sound">
+      <span id="soundIcon">🔊</span>
+    </button>
+    <button class="icon-btn hidden" id="replayBtn" type="button" aria-label="Replay surprise" title="Replay">
+      ↺
+    </button>
+  </div>
+
+  <!-- Main Stage Container -->
+  <main class="stage-wrapper">
+    <!-- STAGE 1: Wrapped Red Gift Box -->
+    <section class="stage stage-active" id="stageIntro" aria-label="First gift box">
+      <p class="eyebrow">✨ Something special is waiting for you, Komal ✨</p>
+      <h1 class="intro-title">Tap the Gift to Open</h1>
+
+      <button class="gift-btn gift-red" id="redGiftBtn" type="button" aria-label="Open the red gift box">
+        <span class="gift-glow"></span>
+        <span class="gift-shadow"></span>
+
+        <span class="gift-lid">
+          <span class="bow">
+            <span class="bow-loop bow-left"></span>
+            <span class="bow-loop bow-right"></span>
+            <span class="bow-tail tail-left"></span>
+            <span class="bow-tail tail-right"></span>
+            <span class="bow-knot"></span>
+          </span>
+          <span class="lid-ribbon-h"></span>
+        </span>
+
+        <span class="gift-body">
+          <span class="ribbon-v"></span>
+          <span class="ribbon-h"></span>
+          <span class="box-shine"></span>
+          <span class="gift-label-tag">Open Me ❤️</span>
+        </span>
+
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+        <span class="sparkle s4">❤</span>
+      </button>
+
+      <p class="tap-hint">Click the red box to unwrap your birthday surprise</p>
+    </section>
+
+    <!-- STAGE 2: Happy Birthday Celebration + Second Gift Box -->
+    <section class="stage" id="stageBirthday" aria-label="Birthday celebration">
+      <div class="balloons" id="balloonsContainer" aria-hidden="true"></div>
+
+      <div class="birthday-hero">
+        <div class="party-badge">🎉 Make a Wish &amp; Smile 🎉</div>
+        <h1 class="happy-birthday-text" id="hbTitle" aria-label="Happy Birthday Komal">
+          <span class="hb-line">Happy</span>
+          <span class="hb-line hb-line-2">Birthday</span>
+          <span class="hb-line hb-line-3">Komal!</span>
+        </h1>
+        <p class="hb-subtext">
+          May your day sparkle with laughter, sweet memories, and everything your heart dreams of.
+          You make the world so much brighter just by being in it! 💕
+        </p>
+        <button class="mini-pop-btn" id="popAgainBtn" type="button">
+          🎊 Pop More Confetti
+        </button>
+      </div>
+
+      <div class="second-gift-wrap" id="secondGiftWrap">
+        <div class="divider-heart" aria-hidden="true">
+          <span></span><em>♡</em><span></span>
+        </div>
+        <h2 class="second-gift-heading">Special thing for you</h2>
+
+        <button class="gift-btn gift-pink" id="secondGiftBtn" type="button" aria-label="Open special thing for you gift box">
+          <span class="gift-glow pink-glow"></span>
+          <span class="gift-shadow"></span>
+
+          <span class="gift-lid pink-lid">
+            <span class="bow bow-pink">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-tail tail-left"></span>
+              <span class="bow-tail tail-right"></span>
+              <span class="bow-knot"></span>
+            </span>
+            <span class="lid-ribbon-h"></span>
+          </span>
+
+          <span class="gift-body pink-body">
+            <span class="ribbon-v"></span>
+            <span class="ribbon-h"></span>
+            <span class="box-shine"></span>
+            <span class="hanging-tag">Special thing<br />for you 💌</span>
+          </span>
+
+          <span class="sparkle s1">♡</span>
+          <span class="sparkle s2">✦</span>
+          <span class="sparkle s3">♡</span>
+          <span class="sparkle s4">✧</span>
+        </button>
+
+        <p class="tap-hint">Tap this gift to read what's inside</p>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Cute Proposal Letter + Accept / Runaway Reject -->
+    <section class="stage" id="stageLetter" aria-label="Special letter">
+      <div class="letter-envelope-card" id="letterCard">
+        <div class="wax-seal" aria-hidden="true">❤</div>
+        <p class="letter-kicker">From my heart to yours</p>
+        <h2 class="letter-salutation">Hey, My Dearest Komal...</h2>
+
+        <div class="letter-body">
+          <p>
+            First of all, the happiest birthday to the sweetest, prettiest soul I know!
+            Having you in my life has honestly been my favorite blessing. Every random chat,
+            every silly laugh, and every little moment with you turns an ordinary day into
+            something I never want to end.
+          </p>
+          <p>
+            I tried to keep this inside for a long time, just smiling whenever I saw your name
+            pop up on my screen. But today felt like the most special day to finally tell you
+            the truth from my heart...
+          </p>
+          <p class="letter-highlight">
+            I have fallen for you. Not just as a friend, but as someone I want to cherish,
+            make smile every single day, and hold close through every birthday to come.
+          </p>
+          <p class="letter-question">Will you be mine? 💖</p>
+        </div>
+
+        <p class="dodge-msg" id="dodgeMsg" aria-live="polite"></p>
+
+        <div class="choice-row" id="choiceRow">
+          <button class="btn-choice btn-accept" id="acceptBtn" type="button">
+            Accept 💖
+          </button>
+          <span class="reject-placeholder" id="rejectPlaceholder">
+            <button class="btn-choice btn-reject" id="rejectBtn" type="button">
+              Reject 🙈
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <button class="back-link" id="backToBirthdayBtn" type="button">
+        ← Back to Birthday Wish
+      </button>
+    </section>
+
+    <!-- STAGE 4: Accepted Celebration -->
+    <section class="stage" id="stageAccepted" aria-label="She accepted">
+      <div class="accepted-card">
+        <div class="big-heart-pulse" aria-hidden="true">💖</div>
+        <p class="eyebrow">Best Birthday Ever</p>
+        <h2 class="accepted-title">Yay! You Said Yes!</h2>
+        <p class="accepted-text">
+          You just made my whole heart do happy little flips! Thank you for giving me the
+          sweetest gift on your own birthday. I promise to keep making you laugh, caring for
+          you, and celebrating every little moment with you. Happy Birthday, Komal! 💕
+        </p>
+        <div class="accepted-actions">
+          <button class="btn-choice btn-accept" id="celebrateMoreBtn" type="button">
+            Send More Love 🎉
+          </button>
+          <button class="back-link" id="rereadLetterBtn" type="button">
+            Read the letter again 💌
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
